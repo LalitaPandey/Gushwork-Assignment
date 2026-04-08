@@ -31,8 +31,8 @@ body { font-family: var(--font-inter); color: var(--text-dark); background: #fff
 .sticky-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1100; background: #111827; color: #fff; border-bottom: 1px solid rgba(255,255,255,.1); transform: translateY(-100%); opacity: 0; transition: transform .3s ease, opacity .3s ease; }
 .sticky-header.visible { transform: translateY(0); opacity: 1; }
 .sticky-header .container { display: flex; align-items: center; justify-content: space-between; height: 54px; }
-.sticky-copy { font-size: 14px; font-weight: 500; letter-spacing: .02em; }
-.btn-sticky { background: #fff; color: var(--primary-dark); padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform .2s, background .2s; }
+.sticky-copy { font-size: 10px; font-weight: 500; letter-spacing: .02em; }
+.btn-sticky { background: #fff; color: var(--primary-dark); padding: 10px 16px; border-radius: 8px; font-size: 10px; text-decoration: none; font-weight: 600; transition: transform .2s; }
 .btn-sticky:hover { background: #F3F4F6; transform: translateY(-1px); }
 
 .navbar { position: sticky; top: 0; background: #fff; z-index: 1000; border-bottom: 1px solid #E5E7EB; transition: top .3s ease; }
@@ -53,6 +53,11 @@ body { font-family: var(--font-inter); color: var(--text-dark); background: #fff
   .navbar-links, .navbar-phone { display: none; }
   .hamburger { display: flex; }
   .navbar-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: #fff; padding: 20px 24px; border-bottom: 1px solid #E5E7EB; gap: 16px; }
+}
+
+/* Mobile sticky button fix */
+@media (max-width: 768px) {
+  .btn-sticky { white-space: nowrap; font-size: 10px; padding: 10px 16px; }
 }
 
 /* ========== HERO ========== */
@@ -132,6 +137,27 @@ body { font-family: var(--font-inter); color: var(--text-dark); background: #fff
   .hero-thumbnails { gap: 6px; }
   .hero-thumb { width: 40px; height: 40px; }
   .feature-pills { justify-content: center; }
+}
+
+.mobile-breadcrumb {
+  display: none;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-gray-2);
+  margin-bottom: 14px;
+}
+.mobile-breadcrumb .breadcrumb-separator {
+  opacity: .7;
+}
+
+@media (max-width: 768px) {
+  .mobile-breadcrumb { display: inline-flex; }
+}
+
+.btn-blue {
+  color: var(--btn-blue);
+  font-weight: 700;
 }
 
 /* ========== TECHNICAL SPECS ========== */
@@ -416,6 +442,8 @@ body { font-family: var(--font-inter); color: var(--text-dark); background: #fff
 @media (max-width: 768px) {
   .footer-cols { grid-template-columns: 1fr 1fr; }
   .footer-brand { flex-direction: column; text-align: center; gap: 10px; width: 100%; }
+  .footer-social .social-link { width: 40px; height: 40px; }
+  .footer-social .social-link svg { width: 20px; height: 20px; }
 }
 @media (max-width: 480px) {
   .footer-cols { grid-template-columns: 1fr; }
